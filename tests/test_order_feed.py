@@ -5,33 +5,18 @@ from conftest import *
 
 class TestOrderFeed:
 
-    @allure.title("При создании нового заказа счётчик «Выполнено за всё время» увеличивается")
-    def test_all_time_counter(self, driver, new_user):
+    @pytest.mark.parametrize(
+        "counter_method, title",
+        [
+            ("get_all_time_orders_count", "При создании нового заказа счётчик «Выполнено за всё время» увеличивается"),
+            ("get_today_orders_count", "При создании нового заказа счётчик «Выполнено за сегодня» увеличивается"),
+        ]
+    )
+    def test_order_counter_increases(self, driver, new_user, counter_method, title):
         email, password = new_user
         page = MainPage(driver)
-        page.open_login_page()
-        page.enter_email(email)
-        page.enter_password(password)
-        page.click_login()
-        page.wait_main_page_after_login()
-        page.click_order_feed()
-        count = page.get_all_time_orders_count()
-        page.click_constructor()
-        page.drag_ingredient_to_basket()
-        page.click_order_button()
-        page.wait_for_order_number()
-        page.click_modal_close_button()
-        page.wait_main_page_after_login()
-        page.click_order_feed()
-        new_count = page.get_all_time_orders_count()
 
-        assert new_count > count
-
-
-    @allure.title("При создании нового заказа счётчик «Выполнено за сегодня» увеличивается")
-    def test_completed_today_counter(self, driver, new_user):
-        email, password = new_user
-        page = MainPage(driver)
+        allure.dynamic.title(title)
 
         page.open_login_page()
         page.enter_email(email)
@@ -39,7 +24,9 @@ class TestOrderFeed:
         page.click_login()
         page.wait_main_page_after_login()
         page.click_order_feed()
-        count = page.get_today_orders_count()
+
+        count = getattr(page, counter_method)()
+
         page.click_constructor()
         page.drag_ingredient_to_basket()
         page.click_order_button()
@@ -47,7 +34,8 @@ class TestOrderFeed:
         page.click_modal_close_button()
         page.wait_main_page_after_login()
         page.click_order_feed()
-        new_count = page.get_today_orders_count()
+
+        new_count = getattr(page, counter_method)()
 
         assert new_count > count
 

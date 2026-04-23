@@ -6,11 +6,11 @@ class MainPageLocators:
     FEED_BUTTON = (By.XPATH, "//a[@href='/feed']") # Кнопка "Лента заказов"
     CONSTRUCTOR_TITLE = (By.XPATH, "//h1[contains(text(), 'Соберите бургер')]") # Надпись "Соберите бургер"
     FEED_TITLE = (By.XPATH, "//h1[contains(text(), 'Лента заказов')]") # Надпись "Лента заказов"
-    INGREDIENT_ITEM = (By.XPATH, "(//a[contains(@href, '/ingredient/')])[1]") # Ингредиент
+    INGREDIENT_ITEM = (By.XPATH, "//a[contains(@href, '/ingredient/') and .//p[contains(text(), 'Флюоресцентная булка')]]") # Ингредиент
     INGREDIENT_MODAL_TITLE = (By.XPATH, "//h2[contains(text(), 'Детали ингредиента')]") # Надпись "Детали ингредиента" в модальном окне
     MODAL_CLOSE_BUTTON = (By.XPATH, "//button[contains(@class, 'Modal_modal__close')]") # Крестик закрытия в модальном окне
     TOP_BUN_DROP_AREA = (By.XPATH,"//div[contains(@class, 'constructor-element_pos_top')]") # Перетяните булочку сюда
-    COUNTER_INGREDIENT = ("xpath", "(//p[contains(@class, 'counter_counter')])[1]") # Счётчик ингредиента
+    COUNTER_INGREDIENT = (By.XPATH, "//a[contains(@href, '/ingredient/') and .//p[contains(text(), 'Флюоресцентная булка')]]//p[contains(@class, 'counter_counter')]") # Счётчик ингредиента
     ALL_TIME_ORDERS_COUNT = (By.XPATH, "//p[contains(text(), 'Выполнено за все время')]/following-sibling::p") # Счётчик заказов за всё время
     TODAY_ORDERS_COUNT = (By.XPATH, "//p[contains(text(), 'Выполнено за сегодня')]/following-sibling::p") # Счётчик заказов за сегодня
     ORDER_BUTTON = (By.XPATH, "//button[text()='Оформить заказ']") # Кнопка "Оформить заказ"

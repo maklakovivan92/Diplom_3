@@ -1,5 +1,6 @@
 import allure
 from pages.main_page import *
+from pages.base_page import *
 from urls import *
 
 
